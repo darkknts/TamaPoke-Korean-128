@@ -691,12 +691,12 @@ private fun PetHome(engineStatus: String, initialState: PetState?) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
                         Text("포켓몬 돌보기", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                            // 버튼 순서를 고정: 배웅 → 진화 → 미니게임
+                            // 버튼 순서를 고정: 이별 → 진화 → 미니게임
                             if (pet!!.canFarewell) {
                                 OutlinedButton(
                                     onClick = { showReleaseConfirm = true },
                                     contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp, vertical = 4.dp)
-                                ) { Text("💗 배웅", color = Color(0xFF9B5360), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold) }
+                                ) { Text("💗 이별", color = Color(0xFF9B5360), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold) }
                             }
                             if (pet!!.canEvolve) {
                                 OutlinedButton(
@@ -829,13 +829,13 @@ private fun PetHome(engineStatus: String, initialState: PetState?) {
     if (showReleaseConfirm) {
         AlertDialog(
             onDismissRequest = { showReleaseConfirm = false },
-            title = { Text("포켓몬을 배웅할까요?") },
-            text = { Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) { PetSprite(speciesId = pet?.speciesId ?: 1, shiny = pet?.shiny ?: false, actionId = 1, actionToken = 9001, loopAction = true, modifier = Modifier.size(112.dp)); Text("💞   ✨   🥚", style = MaterialTheme.typography.headlineMedium); Text("함께한 시간을 간직하고 포켓몬을 새로운 여정으로 배웅합니다. 배웅 의식이 끝나면 새 알을 받으며, 다음 알에 희귀도와 이로치 확률 보너스가 적용됩니다.", textAlign = androidx.compose.ui.text.style.TextAlign.Center) } },
+            title = { Text("포켓몬과 이별할까요?") },
+            text = { Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) { PetSprite(speciesId = pet?.speciesId ?: 1, shiny = pet?.shiny ?: false, actionId = 1, actionToken = 9001, loopAction = true, modifier = Modifier.size(112.dp)); Text("💞   ✨   🥚", style = MaterialTheme.typography.headlineMedium); Text("함께한 시간을 간직하고 포켓몬을 새로운 여정으로 이별합니다. 이별 의식이 끝나면 새 알을 받으며, 다음 알에 희귀도와 이로치 확률 보너스가 적용됩니다.", textAlign = androidx.compose.ui.text.style.TextAlign.Center) } },
             confirmButton = {
                 Button(onClick = {
                     showReleaseConfirm = false
                     performPetAction(7) { PetNative.farewell() }
-                }) { Text("배웅하기") }
+                }) { Text("이별하기") }
             },
             dismissButton = {
                 OutlinedButton(onClick = { showReleaseConfirm = false }) { Text("취소") }
@@ -1078,8 +1078,8 @@ private fun GameManualScreen(compact: Boolean, onBack: () -> Unit) {
         Text("도감과 기록", style = MaterialTheme.typography.titleMedium, color = PokePurple, fontWeight = FontWeight.Bold)
         ManualCard("도감", "도감에서 251종의 발견 여부를 확인할 수 있습니다. 발견한 포켓몬을 선택하면 상세 정보와 이로치 발견 여부를 확인할 수 있습니다.")
         ManualCard("성장 리포트와 메달", "성장 화면에서 전투 능력치, 친밀도, 연속 돌봄, 메달 및 도감 등록 수를 확인할 수 있습니다. 메달 화면에서 8종의 업적 달성 여부를 볼 수 있습니다.")
-        Text("작별과 새 포켓몬", style = MaterialTheme.typography.titleMedium, color = PokePurple, fontWeight = FontWeight.Bold)
-        ManualCard("작별", "처음 만난 파트너는 마지막 진화까지 성장한 뒤 게임 시간 3일이 지나면 작별할 수 있습니다. 이후 만나는 포켓몬은 1차·2차 등 현재 진화 단계에서 3일이 지나면 작별할 수 있습니다. 작별 의식이 끝나면 새 알을 받으며, 다음 알의 희귀도와 이로치 확률에 보너스가 적용됩니다.")
+        Text("이별과 새 포켓몬", style = MaterialTheme.typography.titleMedium, color = PokePurple, fontWeight = FontWeight.Bold)
+        ManualCard("이별", "처음 만난 파트너는 마지막 진화까지 성장한 뒤 게임 시간 3일이 지나면 이별할 수 있습니다. 이후 만나는 포켓몬은 1차·2차 등 현재 진화 단계에서 3일이 지나면 이별할 수 있습니다. 이별 의식이 끝나면 새 알을 받으며, 다음 알의 희귀도와 이로치 확률에 보너스가 적용됩니다.")
         ManualCard("도주", "돌봄 수치가 모두 0인 상태가 14일 지속되면 도주할 수 있으며, 도주 후 새 알은 일반 등급으로 제한됩니다.")
         Text("설정과 저장 데이터", style = MaterialTheme.typography.titleMedium, color = PokePurple, fontWeight = FontWeight.Bold)
         ManualCard("효과음과 진동", "설정 화면에서 효과음과 진동 피드백을 각각 켜거나 끌 수 있습니다.")

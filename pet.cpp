@@ -411,17 +411,23 @@ static uint8_t evolutionDepthTo(int16_t dex, uint8_t guard = 0) {
   return depth;
 }
 
-// 방출 조건: 진화가 없는 종 Lv25, 1회 진화 계열 Lv35,
-// 2회 진화 계열 Lv45. 현재 최종 진화형에 도달해야 방출할 수 있다.
+// 배웅 조건:
+// - 진화가 없는 종은 Lv.30부터 가능
+// - 진화 계열은 최종 진화까지 완료한 뒤 1일(1440분)이 지나야 가능
+// - 다음 진화가 남아 있는 중간 단계에서는 배웅할 수 없다.
 bool Pet::canFarewellNow() const {
   if (isEgg() || sleeping || ceremony != CER_NONE || speciesId < 1 || speciesId > DEX_COUNT)
     return false;
 
+  // 다음 진화가 남아 있으면 반드시 끝까지 진화시킨다.
   if (DEX_TBL[speciesId].evolvesTo != 0) return false;
 
   const uint8_t depth = evolutionDepthTo(speciesId);
-  const uint16_t requiredLevel = (uint16_t)(25 + depth * 10);
-  return level() >= requiredLevel;
+  if (depth == 0) return level() >= 30;
+
+  // 진화 계열은 마지막 진화를 완료한 시점부터 1일을 기다린다.
+  return ageMinutes >= finalFormAge &&
+         ageMinutes - finalFormAge >= 24UL * 60;
 }
 
 // abandono total durante 1h: lista para escaparse. La dispara el usuario con el
@@ -463,6 +469,7 @@ void Pet::hatch() {
   medals = 0;
   newMedal = 0;
   nick[0] = 0;
+  finalFormAge = ageMinutes; // una especie nacida en forma final cuenta desde su nacimiento
   registerSpecies(speciesId, shiny);  // registra la variante real que acaba de nacer
   checkMedals();     // por si nace ya en forma final (legendario)
   sfxPlay(SFX_HATCH);

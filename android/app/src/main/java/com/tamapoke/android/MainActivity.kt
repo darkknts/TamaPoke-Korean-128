@@ -691,12 +691,12 @@ private fun PetHome(engineStatus: String, initialState: PetState?) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
                         Text("포켓몬 돌보기", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                            // 버튼 순서를 고정: 작별 → 진화 → 미니게임
+                            // 버튼 순서를 고정: 배웅 → 진화 → 미니게임
                             if (pet!!.canFarewell) {
                                 OutlinedButton(
                                     onClick = { showReleaseConfirm = true },
                                     contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp, vertical = 4.dp)
-                                ) { Text("💗 작별", color = Color(0xFF9B5360), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold) }
+                                ) { Text("💗 배웅", color = Color(0xFF9B5360), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold) }
                             }
                             if (pet!!.canEvolve) {
                                 OutlinedButton(
@@ -829,13 +829,13 @@ private fun PetHome(engineStatus: String, initialState: PetState?) {
     if (showReleaseConfirm) {
         AlertDialog(
             onDismissRequest = { showReleaseConfirm = false },
-            title = { Text("포켓몬과 작별할까요?") },
-            text = { Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) { PetSprite(speciesId = pet?.speciesId ?: 1, shiny = pet?.shiny ?: false, actionId = 1, actionToken = 9001, loopAction = true, modifier = Modifier.size(112.dp)); Text("💞   ✨   🥚", style = MaterialTheme.typography.headlineMedium); Text("소중한 시간을 함께한 포켓몬과 작별합니다. 작별 의식이 끝나면 새 알을 받으며, 다음 알에 희귀도와 이로치 확률 보너스가 적용됩니다.", textAlign = androidx.compose.ui.text.style.TextAlign.Center) } },
+            title = { Text("포켓몬을 배웅할까요?") },
+            text = { Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) { PetSprite(speciesId = pet?.speciesId ?: 1, shiny = pet?.shiny ?: false, actionId = 1, actionToken = 9001, loopAction = true, modifier = Modifier.size(112.dp)); Text("💞   ✨   🥚", style = MaterialTheme.typography.headlineMedium); Text("함께한 시간을 간직하고 포켓몬을 새로운 여정으로 배웅합니다. 배웅 의식이 끝나면 새 알을 받으며, 다음 알에 희귀도와 이로치 확률 보너스가 적용됩니다.", textAlign = androidx.compose.ui.text.style.TextAlign.Center) } },
             confirmButton = {
                 Button(onClick = {
                     showReleaseConfirm = false
                     performPetAction(7) { PetNative.farewell() }
-                }) { Text("작별하기") }
+                }) { Text("배웅하기") }
             },
             dismissButton = {
                 OutlinedButton(onClick = { showReleaseConfirm = false }) { Text("취소") }
@@ -1685,7 +1685,7 @@ private fun WildBattleScreen(
                 Column(Modifier.padding(horizontal = 12.dp, vertical = 9.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                         Column {
-                            Text("내 포켓몬 · ${generationLabel(player.speciesId)} · Lv.${player.level}", color = PokeInk, fontWeight = FontWeight.Bold)
+                            Text("${dexEntries.firstOrNull { it.id == player.speciesId }?.name ?: "내 포켓몬"} · ${generationLabel(player.speciesId)} · Lv.${player.level}", color = PokeInk, fontWeight = FontWeight.Bold)
                             Text("No. ${player.speciesId}", color = PokeInk, style = MaterialTheme.typography.titleMedium)
                         }
                         Text("HP $playerHp / $pMax", color = PokeInk, style = MaterialTheme.typography.labelMedium)

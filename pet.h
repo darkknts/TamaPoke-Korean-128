@@ -125,7 +125,7 @@ public:
   }
   bool canEvolveNow() const;  // condiciones de evolucion cumplidas (lista)
   void evolve();              // dispara la transformacion (la llama un toque del usuario)
-  bool canFarewellNow() const;  // primera mascota: forma final; siguientes: 3 dias por etapa
+  bool canFarewellNow() const;  // sin evolucion: Lv.30; linea evolutiva: 1 dia tras la forma final
   bool canRunawayNow() const;   // abandono total 14 dias: lista para escaparse (boton triste)
   // el usuario decide en un dialogo; "mantener/quedaros" pospone y re-ofrece luego
   bool wantEvolveButton() const { return canEvolveNow() && level() > evoDeclinedLv; }

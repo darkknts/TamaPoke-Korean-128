@@ -79,7 +79,10 @@ internal fun parseTpk2(raw: InputStream): PokemonSprite? {
         val width = readU8(input)
         val height = readU8(input)
         val frameCount = readU8(input)
-        require(width in 1..128 && height in 1..128 && frameCount in 1..24)
+        // TPK2 stores frame dimensions in unsigned 8-bit fields. Some official sprites
+        // (for example Zapdos) use frames taller than 128 pixels, so accept the
+        // full format range instead of rejecting otherwise valid Pokémon assets.
+        require(width in 1..255 && height in 1..255 && frameCount in 1..24)
 
         val durations = IntArray(frameCount) { readU16LE(input).coerceAtLeast(80) }
         val frames = ArrayList<SpriteFrame>(frameCount)

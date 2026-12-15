@@ -61,7 +61,7 @@ object MiniPetWidgetRenderer {
             if (detailed) R.layout.widget_mini_pet_2x2 else R.layout.widget_mini_pet_1x1
         )
         runCatching {
-            val species = if (pet.egg || pet.speciesId !in 1..151) 1 else pet.speciesId
+            val species = if (pet.egg || pet.speciesId !in 1..251) 1 else pet.speciesId
             loadPetSpriteBitmap(context, species, pet.shiny)?.let {
                 views.setImageViewBitmap(R.id.widget_pet_image, it)
             }
